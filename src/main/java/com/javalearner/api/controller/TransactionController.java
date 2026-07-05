@@ -15,10 +15,10 @@ import java.util.Random;
 @RequestMapping("/api/transactions")
 public class TransactionController {
 
-    private final KafkaTemplate<String, String> kafkaTemplate;
+    private final KafkaTemplate<String, Transaction> kafkaTemplate;
     private final ObjectMapper mapper = new ObjectMapper();
 
-    public TransactionController(KafkaTemplate<String, String> kafkaTemplate) {
+    public TransactionController(KafkaTemplate<String, Transaction> kafkaTemplate) {
         this.kafkaTemplate = kafkaTemplate;
     }
 
@@ -33,8 +33,8 @@ public class TransactionController {
                     transactionId,
                     "USER_" + i,
                     amount, LocalDateTime.now().toString());
-            String txnJson = mapper.writeValueAsString(txn);
-            kafkaTemplate.send("transactions", txnJson);
+//            String txnJson = mapper.writeValueAsString(txn);
+            kafkaTemplate.send("transactions", txn);
         }
 
         return "Transactions send to Kafka";
